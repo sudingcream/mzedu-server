@@ -3,12 +3,12 @@ import cors from "cors";
 import authRouter from "./routes/auth";
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
-
 app.use("/auth", authRouter);
 
-app.listen(3000, () => {
-  console.log("🚀 MZEDU server running on http://localhost:3000");
+app.listen(PORT, () => {
+  console.log(`🚀 MZEDU server running on port ${PORT}`);
 });
